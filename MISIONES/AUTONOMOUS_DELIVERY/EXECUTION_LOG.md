@@ -2625,3 +2625,13 @@
 - Decisión D150: notificación al propietario recomendando pausar la rutina; las próximas ejecuciones sin cambios no harán commit.
 - Commit: `docs(mission): record run 264 and pause recommendation`.
 - Siguiente: verificar desbloqueos (`FINAL_ACCEPTANCE.md` §4); sin commit si no hay cambios.
+
+## Ejecución 265 — 2026-11-30 (rutina programada)
+- Estado inicial: contenedor en `claude/gracious-pasteur-r8jz0g` (= main); se trabajó sobre `mission/m26-dev-qa-environments` en `cc69d22` = remoto, árbol limpio. Sin credenciales de Supabase QA/Wompi; sin demonio Docker.
+- CI nº 313 (`cc69d22`): quality, db-local, db-supabase, e2e-synthetic, governance ✔; `security` ✘ (gitleaks del historial) y `ci-gate` ✘ por él; `e2e-supabase` nº 291 ✔.
+- Hallazgo (D151): GitHub Deployments muestra `Preview – jym-web` en `success` para cada push de la rama; URL de `cc69d22` registrada en `FINAL_ACCEPTANCE.md` §5. Acceso directo desde el agente: 403 del proxy a `*.vercel.app` (no verificable aquí).
+- Archivos: `FINAL_ACCEPTANCE.md` (§1, §4.3, §5), `MASTER_STATUS.md`, `DECISIONS.md` (D151), `EXECUTION_LOG.md`.
+- Pruebas (aquí): install --frozen-lockfile OK; build OK; unit 790/790 (88 archivos).
+- Bloqueos restantes: Supabase QA baseline M24, Wompi Sandbox, WhatsApp, gitleaks/ci-gate, y abrir el Preview.
+- Commit: `docs(mission): record run 265 and vercel preview evidence`.
+- Siguiente: verificar desbloqueos; sin commit si no hay cambios (D150).

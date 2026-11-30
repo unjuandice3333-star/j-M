@@ -1,6 +1,6 @@
 # MASTER STATUS — J&M Autonomous Delivery
 
-Última actualización: 2026-11-20 (ejecución 264: CI nº 312 sobre `b1a9f46` → governance, quality, db-local, db-supabase, `e2e-synthetic` ✔; `e2e-supabase` nº 290 ✔; `security`/`ci-gate` ✘ solo por gitleaks del historial; unit 790/790; D150: aviso al propietario para pausar la rutina)
+Última actualización: 2026-11-30 (ejecución 265: CI nº 313 sobre `cc69d22` → igual que la 264 (`security`/`ci-gate` ✘ solo por gitleaks); `e2e-supabase` nº 291 ✔; unit 790/790; build OK; NUEVO (D151): Vercel Preview `jym-web` ya despliega en `success` en cada push — bloqueo 3 resuelto salvo la apertura manual)
 Rama autorizada: `mission/m26-dev-qa-environments`
 
 ## Continuidad

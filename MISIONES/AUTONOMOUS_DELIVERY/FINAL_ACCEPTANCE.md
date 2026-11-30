@@ -6,7 +6,8 @@ Este informe distingue lo **ejecutado y verificado** de lo **pendiente del propi
 ## 1. Estado en una línea
 La tienda está completa en código y probada contra PostgreSQL/Supabase **local** y un backend sintético en navegador real.
 Falta validarla contra **servicios reales**: Supabase QA (sin el baseline M24), Wompi Sandbox (sin credenciales) y
-Vercel Preview (sin acceso del agente). Esos tres pasos son del propietario (ver §4).
+Vercel Preview (**ya se despliega** en cada push de la rama: ver §4.3; el agente no puede abrirlo porque su red
+bloquea `*.vercel.app`). Los pasos pendientes son del propietario (ver §4).
 
 ## 2. Funcionalidad entregada (verificada con pruebas)
 | Área | Qué hay | Cómo se verificó |
@@ -36,7 +37,9 @@ Vercel Preview (sin acceso del agente). Esos tres pasos son del propietario (ver
 1. **Supabase QA**: aplicar el baseline M24 y las migraciones (`supabase/migrations/`) al proyecto de QA. El agente
    no ejecuta `db push`/`link` sobre remotos. Comprobación: `pnpm qa:diagnose` (solo lectura, llave anon).
 2. **Wompi Sandbox**: cargar en Vercel (entorno Preview) las variables de `OWNER_STEPS.md` §B y la URL de eventos.
-3. **Vercel Preview**: confirmar que el push de la rama genera el Preview y que Production no cambia.
+3. **Vercel Preview**: ✔ verificado por el agente (ejecución 265) vía API de GitHub Deployments: cada push de la rama
+   genera un despliegue `Preview – jym-web` en estado `success` (desde al menos el 2026-11-07; los 300 más recientes son
+   todos Preview, ninguno Production). Pendiente del propietario: abrir la URL y confirmar que carga.
 4. **WhatsApp real**: definir `VITE_STORE_WHATSAPP` (p. ej. `+57 3xx xxx xxxx`) en Vercel Preview. Sin ella la
    tienda usa el marcador `573000000000` en el pie, el botón flotante, `/contacto`, la política y «Mis pedidos».
 5. **CI**: decidir el allowlist de gitleaks y si `e2e-supabase` entra en `ci-gate`.
@@ -44,7 +47,9 @@ Vercel Preview (sin acceso del agente). Esos tres pasos son del propietario (ver
 ## 5. Pasos de aceptación
 Con 1–4 hechos: `pnpm test:pw:selftest` → `pnpm test:pw:preview` (ver `PLAYWRIGHT_GUIDE.md`), después los 12 flujos
 manuales de `OWNER_CHECKLIST.md` (incluye pago aprobado y rechazado con tarjetas de prueba de Wompi Sandbox y la
-verificación del webhook en Supabase QA). URL del Preview: la asigna Vercel al push (el agente no la conoce).
+verificación del webhook en Supabase QA). URL del Preview: cambia en cada push; la última aparece en GitHub → rama `mission/m26-dev-qa-environments` →
+«Deployments» (o en el panel de Vercel, proyecto `jym-web`). Ejemplo (commit `cc69d22`):
+`https://jym-g7ui3zzop-unjuandice3333-2185s-projects.vercel.app`.
 
 ## 6. Limitaciones conocidas
 - Los E2E de navegador usan un backend sintético en memoria; RLS y BD real se prueban aparte (pgTAP y Supabase local).
