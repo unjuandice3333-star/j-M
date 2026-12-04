@@ -30,7 +30,7 @@ bloquea `*.vercel.app`). Los pasos pendientes son del propietario (ver §4).
 | pgTAP + concurrencia | 435/435, 12/12 | ejecución 126 + job `db-local` del CI (verde en cada push) |
 | Supabase local (`db-supabase`, `e2e-supabase`) | verde | GitHub Actions en cada push (run `ci` nº 211, `e2e-supabase` nº 189) |
 | ESLint / build | 0 problemas / OK | este contenedor |
-| `pnpm audit --prod` | 0 avisos (React Router 7.18.5 + override de `ws`, D139–D140); `pnpm audit` completo: 12 de desarrollo, 0 críticos (D141–D142) | contenedor nuevo, ejecución 165 |
+| `pnpm audit --prod` | 0 avisos (React Router 7.18.5 + override de `ws`, D139–D140); `pnpm audit` completo: 12 de desarrollo, 0 críticos (D141–D142, D152) | contenedor nuevo, ejecución 266 |
 | `security` (gitleaks del historial) | ✘ por dos cadenas de prueba con forma de JWT en `e142ab2` | decisión del propietario (`gitleaks-allowlist-e142ab2.patch`) |
 
 ## 4. Bloqueos del propietario (en orden)

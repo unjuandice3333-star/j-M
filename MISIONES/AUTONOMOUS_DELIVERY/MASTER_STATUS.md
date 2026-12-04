@@ -1,6 +1,6 @@
 # MASTER STATUS — J&M Autonomous Delivery
 
-Última actualización: 2026-11-30 (ejecución 265: CI nº 313 sobre `cc69d22` → igual que la 264 (`security`/`ci-gate` ✘ solo por gitleaks); `e2e-supabase` nº 291 ✔; unit 790/790; build OK; NUEVO (D151): Vercel Preview `jym-web` ya despliega en `success` en cada push — bloqueo 3 resuelto salvo la apertura manual)
+Última actualización: 2026-12-04 (ejecución 266: `pnpm audit` detectó 2 avisos NUEVOS en `cross-spawn` 7.0.6 (1 crítico, 1 alto; solo Windows, transitiva de ESLint, desarrollo) → lockfile a 7.1.2 (D152); audit 14 → 12, 0 críticos; `audit --prod` 0; build OK; lint 0; unit 790/790; test:env 151/151. CI y despliegues NO consultados en esta ejecución: sin herramienta de lectura de GitHub permitida (`gh api` denegado por `.claude/settings.json`). Bloqueos del propietario sin cambio)
 Rama autorizada: `mission/m26-dev-qa-environments`
 
 ## Continuidad

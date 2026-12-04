@@ -2635,3 +2635,14 @@
 - Bloqueos restantes: Supabase QA baseline M24, Wompi Sandbox, WhatsApp, gitleaks/ci-gate, y abrir el Preview.
 - Commit: `docs(mission): record run 265 and vercel preview evidence`.
 - Siguiente: verificar desbloqueos; sin commit si no hay cambios (D150).
+
+## Ejecución 266 — 2026-12-04 (rutina programada)
+- Estado inicial: contenedor en `claude/gracious-pasteur-f6q939` (= main); se trabajó sobre `mission/m26-dev-qa-environments` en `f8c0689` = remoto, árbol limpio. Sin credenciales de Supabase QA/Wompi; sin demonio Docker.
+- CI de `f8c0689` y despliegues: NO consultados (sin herramienta de lectura de GitHub permitida en esta sesión; `gh api` denegado por `.claude/settings.json`).
+- Hallazgo: `pnpm audit` 12 → 14 (1 crítico + 1 alto nuevos en `cross-spawn` 7.0.6, transitiva de ESLint, solo Windows).
+- Tarea (D152): `pnpm update cross-spawn` → 7.1.2 en `pnpm-lock.yaml` (único cambio del lockfile).
+- Archivos: `pnpm-lock.yaml`, `MASTER_STATUS.md`, `DECISIONS.md` (D152), `FINAL_ACCEPTANCE.md` (§3), `EXECUTION_LOG.md`.
+- Pruebas (aquí, tras el cambio): install --frozen-lockfile OK; build OK; lint 0; unit 790/790 (88 archivos); test:env 151/151; `pnpm audit` 12 (0 críticos, 1 alto de vite 5); `pnpm audit --prod` 0. No ejecutados: E2E sintético y pgTAP (el cambio no toca la tienda ni la BD; los cubre el CI del push).
+- Bloqueos restantes (propietario): Supabase QA baseline M24, Wompi Sandbox, WhatsApp, gitleaks/ci-gate, abrir el Preview.
+- Commit: `fix(deps): update cross-spawn to 7.1.2 for dev audit advisories`.
+- Siguiente: comprobar el CI de este push si hay herramienta de lectura; verificar desbloqueos; sin commit si no hay cambios (D150).
