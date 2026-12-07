@@ -2646,3 +2646,13 @@
 - Bloqueos restantes (propietario): Supabase QA baseline M24, Wompi Sandbox, WhatsApp, gitleaks/ci-gate, abrir el Preview.
 - Commit: `fix(deps): update cross-spawn to 7.1.2 for dev audit advisories`.
 - Siguiente: comprobar el CI de este push si hay herramienta de lectura; verificar desbloqueos; sin commit si no hay cambios (D150).
+
+## Ejecución 267 — 2026-12-07 (rutina programada)
+- Estado inicial: contenedor en `claude/gracious-pasteur-f3d0ih` (= main); se trabajó sobre `mission/m26-dev-qa-environments` en `2fc2b12` = remoto, árbol limpio. Sin credenciales de Supabase QA/Wompi; sin demonio Docker.
+- CI de `2fc2b12` y despliegues: NO consultados (`gh api` denegado por `.claude/settings.json`). Para compensar se ejecutaron aquí las suites que cubre el CI.
+- Tarea: verificación completa tras el cambio de `cross-spawn` (D152). Sin cambios de código.
+- Pruebas (aquí): install --frozen-lockfile OK; build OK; lint 0; unit 790/790 (88 archivos); test:env 151/151; **E2E sintético 87/87**; **pgTAP 465/465 (21 archivos)** en PostgreSQL 16 local, concurrencia OK, determinismo OK; `pnpm audit` 12 (0 críticos, 1 alto de vite 5); `pnpm audit --prod` 0.
+- Archivos: `EXECUTION_LOG.md`, `MASTER_STATUS.md` (línea de actualización y cifra de pgTAP).
+- Errores pendientes: ninguno nuevo. Bloqueos (propietario, sin cambio): Supabase QA baseline M24, Wompi Sandbox, WhatsApp, gitleaks/ci-gate, abrir el Preview.
+- Commit: `docs(mission): record run 267 full local verification`.
+- Siguiente: verificar desbloqueos (`FINAL_ACCEPTANCE.md` §4); sin commit si no hay cambios (D150).

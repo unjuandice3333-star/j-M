@@ -1,6 +1,6 @@
 # MASTER STATUS — J&M Autonomous Delivery
 
-Última actualización: 2026-12-04 (ejecución 266: `pnpm audit` detectó 2 avisos NUEVOS en `cross-spawn` 7.0.6 (1 crítico, 1 alto; solo Windows, transitiva de ESLint, desarrollo) → lockfile a 7.1.2 (D152); audit 14 → 12, 0 críticos; `audit --prod` 0; build OK; lint 0; unit 790/790; test:env 151/151. CI y despliegues NO consultados en esta ejecución: sin herramienta de lectura de GitHub permitida (`gh api` denegado por `.claude/settings.json`). Bloqueos del propietario sin cambio)
+Última actualización: 2026-12-07 (ejecución 267: verificación completa en contenedor nuevo tras D152, sin cambios de código: build OK; lint 0; unit 790/790; test:env 151/151; E2E sintético 87/87; pgTAP 465/465 (21 archivos), concurrencia y determinismo OK; audit 12 (0 críticos), `audit --prod` 0. CI y despliegues NO consultados: `gh api` denegado por `.claude/settings.json`. Bloqueos del propietario sin cambio)
 Rama autorizada: `mission/m26-dev-qa-environments`
 
 ## Continuidad
@@ -15,7 +15,7 @@ Rama autorizada: `mission/m26-dev-qa-environments`
 | `pnpm test:unit` (vitest 3.2.7, jsdom) | **790/790** (88 archivos, ejecuciones 164 y 165 + CI nº 211; histórico: 92/92 en 5 archivos: carrito 18, checkout 28, auth+rutas protegidas 23, pedidos/admin 17, utils 6 |
 | `pnpm test:env` (node:test) | **142/142** (fallo de entorno corregido: ahora la CLI usa un envDir hermético) |
 | `test-checkout-invariants.mjs` | 10/10 (nota: es un simulador; las pruebas reales son las de vitest) |
-| BD local PostgreSQL 16 (`supabase/tests/run_local.sh`) | pgTAP 435/435 (19 archivos), concurrencia 12/12, determinismo OK (ejecución 126; 408/408 en la 124; 393/393 en la 122; 382/382 en la 74; 357/357 en la 71; antes 278/278 en la ejecución 3) |
+| BD local PostgreSQL 16 (`supabase/tests/run_local.sh`) | pgTAP 465/465 (21 archivos), concurrencia OK, determinismo OK (ejecución 267; 435/435 en la 126; 408/408 en la 124; 393/393 en la 122; 382/382 en la 74; 357/357 en la 71; antes 278/278 en la ejecución 3) |
 | **`pnpm test:e2e-synthetic`** (Chromium + Vite real + backend sintético) | **87 recorridos** (ejecución 162: **87/87 (suite completa, React Router 7)**; 10/10 en la primera versión) |
 
 Recorridos E2E: 1 catálogo/filtro · 2 producto, color, talla agotada · 3 carrito (límite de stock, persistencia, eliminar) · 4 cupón y envío · 5 checkout (validación, pedido, reserva de stock, carrito conservado sin pago) · 6 pedido pagado (webhook SINTÉTICO) · 7 sin stock al confirmar · 8 registro/logout/login/historial · 9 credenciales erróneas y rutas protegidas (cliente no entra al admin) · 10 admin: panel, ajuste de inventario, pedido pagado→procesando→enviado con guía.
